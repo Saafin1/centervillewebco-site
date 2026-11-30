@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Demo – Lefty's Barbershop | Centerville's family barbershop</title>
-<meta name="description" content="Lefty's Barbershop, 40 E Franklin St in Centerville, Ohio. Haircuts, fades, beard trims and hot towel shaves. Book with Lefty, Kayla or Blake.">
+<meta name="description" content="Lefty's Barbershop, 40 E Franklin St in Centerville, Ohio. Fresh cuts for the whole family since 2023. Book with Lefty, Kayla or Blake.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,17 +19,20 @@
   --red:#B3262E;
   --red-dark:#8E1D24;
   --brass:#A8834A;
+  --brass-light:#E2C48C;
   --line:#D9CDB6;
   --muted:#5B6476;
   --sign:"Alfa Slab One", Georgia, serif;
   --body:"Libre Franklin", system-ui, sans-serif;
   --wrap:1080px;
   --radius:6px;
+  --card:18px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
 img{max-width:100%;display:block}
+figure{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
@@ -37,13 +40,20 @@ h1,h2,h3{font-family:var(--sign);font-weight:400;line-height:1.1;margin:0}
 h2{font-size:clamp(2rem,5vw,2.8rem)}
 .section{padding:72px 0}
 .section--flush{padding-top:0}
-.visit__address{margin:14px 0 6px}
-.visit__phone{margin:0 0 16px}
 .section__intro{max-width:560px;color:var(--muted);margin:12px 0 36px}
 
 /* ---------- Demo bar ---------- */
 .demo{background:var(--ink-deep);color:#fff;text-align:center;font-size:.85rem;padding:7px 12px;letter-spacing:.02em}
 .demo a{color:#fff}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:var(--radius);border:2px solid var(--red);transition:background .15s}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn--big{font-size:1.15rem;padding:16px 30px}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn--light{background:transparent;color:#fff;border-color:#fff}
+.btn--light:hover{background:#fff;color:var(--ink);border-color:#fff}
 
 /* ---------- Header ---------- */
 .header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -52,44 +62,54 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
 .nav{display:flex;gap:22px;align-items:center}
 .nav a{text-decoration:none;font-weight:500;font-size:.95rem}
 .nav a:hover{color:var(--red)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:var(--radius);border:2px solid var(--red);transition:background .15s}
-.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
-.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn--ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav a.btn{color:#fff}
 .nav__link{display:none}
 .nav__book{display:none}
 @media (min-width:760px){.nav__link{display:inline}.nav__book{display:inline-flex}}
 
-/* ---------- Hero ---------- */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero__grid{display:grid;grid-template-columns:1fr;gap:32px;padding:56px 44px 64px 20px}
-.hero__kicker{font-weight:600;color:var(--red);margin:0 0 14px}
-.hero h1{font-size:clamp(3rem,11vw,6.2rem);letter-spacing:-.01em}
-.hero h1 span{display:block;font-size:.42em;letter-spacing:.06em;color:var(--brass);margin-top:10px}
-.hero__claim{font-family:var(--sign);font-size:clamp(1.5rem,4vw,2rem);line-height:1.15;margin:26px 0 8px;color:var(--red)}
-.hero__lede{font-size:1.15rem;max-width:32ch;margin:0 0 28px}
+/* ---------- Hero: shop photo behind the headline ---------- */
+.hero{position:relative;background:var(--ink-deep);color:#fff;overflow:hidden}
+.hero__photo{position:absolute;inset:0}
+.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero__photo::after{content:"";position:absolute;inset:0;background:rgb(15 24 40 / 72%)}
+.hero__inner{position:relative;padding:56px 48px 64px 20px;max-width:var(--wrap);margin:0 auto}
+.hero__shop{font-family:var(--sign);font-size:1.25rem;color:var(--brass-light);margin:0 0 14px}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);max-width:12ch}
+.hero__lede{font-size:1.15rem;max-width:34ch;margin:20px 0 30px;color:#E6E9EF}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px}
-.hero__facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:28px 0 0;padding:0;list-style:none;font-size:.95rem;color:var(--muted)}
-.hero__facts strong{color:var(--ink)}
-.hero__photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--paper-2);border:1px solid var(--line)}
-.hero__photo img{width:100%;height:100%;object-fit:cover}
-/* The barber pole: the one moving thing on the page */
-.pole{position:absolute;top:0;bottom:0;right:0;width:22px;border-left:3px solid var(--ink);
+.sticker{position:relative;display:inline-block;margin:34px 0 0;transform:rotate(-5deg);background:var(--brass-light);color:var(--ink-deep);font-weight:700;font-size:.95rem;line-height:1.25;padding:10px 16px;border:2px solid var(--ink-deep);border-radius:8px;box-shadow:4px 4px 0 var(--ink-deep)}
+.sticker strong{display:block;font-family:var(--sign);font-weight:400;font-size:1.25rem}
+.pole{position:absolute;top:0;bottom:0;right:0;width:22px;border-left:3px solid var(--ink-deep);
   background:repeating-linear-gradient(135deg,var(--red) 0 18px,#fff 18px 36px,var(--ink) 36px 54px,#fff 54px 72px);
   background-size:100% 204px;animation:pole 6s linear infinite}
 @keyframes pole{to{background-position:0 204px}}
 @media (prefers-reduced-motion:reduce){.pole{animation:none}}
 @media (min-width:860px){
-  .hero__grid{grid-template-columns:1.15fr .85fr;align-items:center;padding:80px 20px 88px}
+  .hero__photo{left:auto;width:44%}
+  .hero__photo::after{background:linear-gradient(90deg,var(--ink-deep) 0,rgb(15 24 40 / 15%) 35%,rgb(15 24 40 / 0%) 100%)}
+  .hero__inner{padding:96px 20px 104px}
+  .hero__copy{max-width:56%}
   .pole{width:30px}
 }
+
+/* ---------- Perk cards ---------- */
+.perks{display:grid;gap:14px;grid-template-columns:1fr 1fr;padding:28px 0}
+@media (min-width:860px){.perks{grid-template-columns:repeat(4,1fr);gap:18px;padding:40px 0}}
+.perk{border-radius:var(--card);padding:22px 18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;border:2px solid var(--ink)}
+.perk svg{width:46px;height:46px}
+.perk p{margin:0;font-family:var(--sign);font-size:1.12rem;line-height:1.2}
+.perk--red{background:var(--red);color:#fff;border-color:var(--red)}
+.perk--navy{background:var(--ink);color:#fff}
+.perk--brass{background:var(--brass-light);color:var(--ink-deep)}
+.perk--paper{background:#fff;color:var(--ink)}
 
 /* ---------- Barbers ---------- */
 .barbers{display:grid;gap:20px;grid-template-columns:1fr}
 @media (min-width:760px){.barbers{grid-template-columns:repeat(3,1fr)}}
-.barber{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.barber__photo{aspect-ratio:4/3;background:var(--paper-2)}
-.barber__photo img{width:100%;height:100%;object-fit:cover}
+.barber{background:#fff;border:1px solid var(--line);border-radius:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.barber__photo{position:relative;aspect-ratio:4/3;background:var(--paper-2)}
+.barber__photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.barber__photo figcaption{position:absolute;left:10px;bottom:10px;background:var(--ink-deep);color:#fff;font-size:.8rem;font-weight:600;padding:4px 9px;border-radius:99px}
 .barber__initial{display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--sign);font-size:4.5rem;color:var(--brass)}
 .barber__body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .barber h3{font-size:1.6rem}
@@ -100,31 +120,29 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
 .barber__links{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:10px}
 .barber__ig{font-size:.9rem;color:var(--muted)}
 
+/* ---------- Tinted band (kids, giving back) ---------- */
+.band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kids__grid{display:grid;gap:36px;grid-template-columns:1fr}
+@media (min-width:860px){.kids__grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+.checks{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+.checks li{padding-left:22px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--red);border-radius:2px}
+.checks li.cash::before{background:var(--brass)}
+.stack{display:grid;gap:16px}
+
 /* ---------- Price board ---------- */
 .board-section{background:var(--ink);color:var(--paper)}
 .board-section .section__intro{color:#C9CFDA}
 .board{display:grid;gap:8px 56px;grid-template-columns:1fr}
 @media (min-width:760px){.board{grid-template-columns:1fr 1fr}}
-.board h3{font-size:1.3rem;color:var(--brass);margin:18px 0 6px}
+.board h3{font-size:1.3rem;color:var(--brass-light);margin:18px 0 6px}
 .price{display:flex;align-items:baseline;gap:10px;padding:9px 0}
 .price__name{font-weight:500}
 .price__name small{display:block;color:#AEB6C4;font-size:.85rem;font-weight:400}
 .price__dots{flex:1;border-bottom:2px dotted #4A5873;transform:translateY(-4px)}
 .price__amount{font-family:var(--sign);font-size:1.25rem;white-space:nowrap}
-.board__note{margin-top:28px;color:#C9CFDA;font-size:.95rem}
-
-/* ---------- Gallery (hides itself until photos exist) ---------- */
-.kids{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.kids__grid{display:grid;gap:36px;grid-template-columns:1fr}
-@media (min-width:860px){.kids__grid{grid-template-columns:1.1fr .9fr;align-items:start}}
-.kids__list{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
-.kids__list li{padding-left:22px;position:relative}
-.kids__list li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--red);border-radius:2px}
-.kids__quotes{display:grid;gap:16px}
-.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
-@media (min-width:760px){.gallery{grid-template-columns:repeat(4,1fr)}}
-.gallery figure{margin:0;aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;background:var(--paper-2)}
-.gallery img{width:100%;height:100%;object-fit:cover}
+.board__foot{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.board__note{margin:0;color:#C9CFDA;font-size:.95rem;max-width:44ch}
 
 /* ---------- Reviews ---------- */
 .reviews{display:grid;gap:20px;grid-template-columns:1fr}
@@ -136,43 +154,50 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
 .score div{font-size:.95rem;color:var(--muted)}
 .score strong{display:block;font-family:var(--sign);font-weight:400;font-size:2rem;color:var(--ink)}
 
+/* ---------- Giving back ---------- */
+.give{display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
+@media (min-width:860px){.give{grid-template-columns:.8fr 1.2fr;gap:56px}}
+.give__photo{border-radius:var(--card);overflow:hidden;border:2px solid var(--ink);aspect-ratio:4/5;max-width:380px}
+.give__photo img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.08rem;padding:16px 28px 16px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-family:var(--sign);font-size:1.4rem;color:var(--red)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 18px;color:var(--muted)}
+.faq__cta{margin-top:28px}
+
 /* ---------- Visit ---------- */
 .visit{display:grid;gap:32px;grid-template-columns:1fr}
 @media (min-width:860px){.visit{grid-template-columns:1fr 1.1fr}}
+.visit__address{margin:14px 0 6px}
+.visit__phone{margin:0 0 16px}
 .hours{width:100%;border-collapse:collapse;margin:16px 0 24px}
 .hours th,.hours td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);font-weight:400}
 .hours td{text-align:right}
 .hours tr.is-today th,.hours tr.is-today td{font-weight:700;color:var(--red)}
 .open-now{display:inline-block;font-weight:600;font-size:.9rem;padding:4px 10px;border-radius:99px;background:var(--paper-2)}
 .open-now.is-open{background:#DDEBD9;color:#25562B}
-.notes{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
-.notes li{padding-left:22px;position:relative}
-.notes li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--red);border-radius:2px}
-.notes li.cash::before{background:var(--brass)}
-.map{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-height:340px;background:var(--paper-2)}
+.map{border:1px solid var(--line);border-radius:var(--card);overflow:hidden;min-height:340px;background:var(--paper-2)}
 .map iframe{display:block;width:100%;height:100%;min-height:340px;border:0}
+
+/* ---------- Sign-off + footer ---------- */
+.signoff{background:var(--red);color:#fff;text-align:center;padding:44px 20px}
+.signoff p{font-family:var(--sign);font-size:clamp(1.5rem,4.5vw,2.3rem);line-height:1.2;margin:0 auto;max-width:22ch}
+.footer{background:var(--ink-deep);color:#C9CFDA;padding:40px 0;font-size:.95rem}
+.footer__inner{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.footer .brand{color:#fff}
+.footer a{color:#fff}
 
 /* ---------- Sticky booking bar (phones only) ---------- */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:2fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgb(15 24 40 / 10%)}
 .sticky .btn{padding:13px 12px}
 @media (max-width:759px){body{padding-bottom:76px}}
 @media (min-width:760px){.sticky{display:none}}
-
-/* ---------- Footer ---------- */
-.footer{background:var(--ink-deep);color:#C9CFDA;padding:40px 0;font-size:.95rem}
-.footer__inner{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
-.footer .brand{color:#fff}
-.footer a{color:#fff}
 </style>
-<script>
-/* Remove a gallery photo that hasn't been added yet; hide the section if none are left. */
-function hidePhoto(img){
-  var fig = img.closest('[data-photo]');
-  var section = img.closest('[data-gallery]');
-  if (fig) fig.remove();
-  if (section && !section.querySelector('[data-photo]')) section.remove();
-}
-</script>
 </head>
 <body>
 
@@ -180,10 +205,11 @@ function hidePhoto(img){
 
 <header class="header">
   <div class="wrap header__inner">
-    <a class="brand" href="#top">Lefty's</a>
+    <a class="brand" href="#top">Lefty's Barbershop</a>
     <nav class="nav" aria-label="Main">
       <a class="nav__link" href="#barbers">Barbers</a>
       <a class="nav__link" href="#prices">Prices</a>
+      <a class="nav__link" href="#faq">FAQ</a>
       <a class="nav__link" href="#visit">Hours &amp; map</a>
       <a class="btn nav__book" href="#barbers">Book a cut</a>
     </nav>
@@ -193,28 +219,41 @@ function hidePhoto(img){
 <main id="top">
 
   <section class="hero">
-    <div class="wrap hero__grid">
-      <div>
-        <p class="hero__kicker">40 E. Franklin Street · Centerville, Ohio</p>
-        <h1>Lefty's<span>Barbershop</span></h1>
-        <p class="hero__claim">Centerville's family barbershop.</p>
-        <p class="hero__lede">Modest, edgy and family friendly, from first haircuts to hot towel shaves.</p>
+    <div class="hero__photo"><img src="img/shop.jpg" alt="Inside Lefty's Barbershop, with barber chairs under a hexagon light ceiling"></div>
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <h1>Fresh cuts for the whole family.</h1>
+        <p class="hero__lede">Centerville's family barbershop on Franklin Street since 2023. From first haircuts to hot towel shaves.</p>
         <div class="hero__actions">
-          <a class="btn" href="#barbers">Book a cut</a>
-          <a class="btn btn--ghost" href="tel:+19373973412">Call (937) 397-3412</a>
+          <a class="btn btn--big" href="#barbers">Book a cut</a>
+          <a class="btn btn--light" href="tel:+19373973412">Call (937) 397-3412</a>
         </div>
-        <ul class="hero__facts">
-          <li><strong>700+</strong> five-star reviews on Booksy</li>
-          <li><strong>Walk-ins</strong> welcome when there's room</li>
-          <li><strong>Cash only</strong>, ATM on site</li>
-        </ul>
+        <div class="sticker"><strong>Best of 2024</strong>Centerville, for customer reviews</div>
       </div>
-      <figure class="hero__photo" data-photo>
-        <img src="img/shop.jpg" alt="Inside Lefty's Barbershop" onerror="this.closest('[data-photo]').remove()">
-      </figure>
     </div>
     <div class="pole" aria-hidden="true"></div>
   </section>
+
+  <div class="wrap">
+    <div class="perks">
+      <div class="perk perk--red">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M17 32 36 6M31 32 12 6"/></svg>
+        <p>Book online in a minute</p>
+      </div>
+      <div class="perk perk--navy">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="17.5" cy="20" r="1.6" fill="currentColor"/><circle cx="30.5" cy="20" r="1.6" fill="currentColor"/><path d="M16 29c4 5 12 5 16 0"/></svg>
+        <p>Kids and first haircuts welcome</p>
+      </div>
+      <div class="perk perk--brass">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="m24 5 5.6 11.6 12.7 1.7-9.3 8.8 2.3 12.6L24 33.6l-11.3 6.1L15 27.1l-9.3-8.8 12.7-1.7z"/></svg>
+        <p>700+ five-star reviews</p>
+      </div>
+      <div class="perk perk--paper">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="3"/><circle cx="24" cy="24" r="6"/></svg>
+        <p>Cash only, ATM inside</p>
+      </div>
+    </div>
+  </div>
 
   <section class="section" id="barbers">
     <div class="wrap">
@@ -223,7 +262,7 @@ function hidePhoto(img){
       <div class="barbers">
 
         <article class="barber">
-          <div class="barber__photo"><img src="img/lefty.jpg" alt="Alex &quot;Lefty&quot; Baughn" onerror="this.outerHTML='&lt;div class=&quot;barber__initial&quot; aria-hidden=&quot;true&quot;&gt;L&lt;/div&gt;'"></div>
+          <div class="barber__photo"><div class="barber__initial" aria-hidden="true">L</div></div>
           <div class="barber__body">
             <h3>Lefty</h3>
             <p class="barber__nick">Alex Baughn</p>
@@ -237,7 +276,7 @@ function hidePhoto(img){
         </article>
 
         <article class="barber">
-          <div class="barber__photo"><img src="img/kayla.jpg" alt="Kayla" onerror="this.outerHTML='&lt;div class=&quot;barber__initial&quot; aria-hidden=&quot;true&quot;&gt;K&lt;/div&gt;'"></div>
+          <figure class="barber__photo"><img src="img/kayla.jpg" alt="Kayla standing beside a smiling client in her barber chair"></figure>
           <div class="barber__body">
             <h3>Kayla</h3>
             <p class="barber__nick">Cuts, beards and waxing</p>
@@ -251,7 +290,7 @@ function hidePhoto(img){
         </article>
 
         <article class="barber">
-          <div class="barber__photo"><img src="img/blake.jpg" alt="Blake" onerror="this.outerHTML='&lt;div class=&quot;barber__initial&quot; aria-hidden=&quot;true&quot;&gt;B&lt;/div&gt;'"></div>
+          <figure class="barber__photo"><img src="img/blake-work.jpg" alt="Before and after: a long, shaggy cut turned into a clean, short taper"><figcaption>Blake's work</figcaption></figure>
           <div class="barber__body">
             <h3>Blake</h3>
             <p class="barber__nick">Fades, tapers and kids' cuts</p>
@@ -264,6 +303,32 @@ function hidePhoto(img){
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="kids">
+    <div class="wrap kids__grid">
+      <div>
+        <h2>First haircut? Nervous kid?</h2>
+        <p class="section__intro">This is where Lefty's shines. Most of the shop's reviews come from parents, and the same things come up again and again.</p>
+        <ul class="checks">
+          <li><strong>Patient barbers.</strong> No rushing, and plenty of chatting to keep little ones calm.</li>
+          <li><strong>Kids' cuts are $20</strong> for 12 and under.</li>
+          <li><strong>Wheelchair accessible.</strong> Your child can stay in their chair for the whole cut.</li>
+          <li><strong>Designs from $7</strong> if they want something extra.</li>
+        </ul>
+        <a class="btn" href="#barbers">Book a kids' cut</a>
+      </div>
+      <div class="stack">
+        <blockquote class="review">
+          <p>"My five year old son normally cries during all of his haircuts. He walked in and spent the entire haircut chatting and laughing."</p>
+          <footer>Parent, Google review</footer>
+        </blockquote>
+        <blockquote class="review">
+          <p>"It was my two year old's first hair cut as well and couldn't have asked for a better experience."</p>
+          <footer>Parent, Google review</footer>
+        </blockquote>
       </div>
     </div>
   </section>
@@ -294,45 +359,9 @@ function hidePhoto(img){
           <div class="price"><span class="price__name">Wax bundle<small>Eyebrow, lip and chin, with Kayla · 35 min</small></span><span class="price__dots"></span><span class="price__amount">$25</span></div>
         </div>
       </div>
-      <p class="board__note">Prices can vary a little between barbers. Your barber's booking page shows their exact prices.</p>
-    </div>
-  </section>
-
-  <section class="section kids" id="kids">
-    <div class="wrap kids__grid">
-      <div>
-        <h2>First haircut? Nervous kid?</h2>
-        <p class="section__intro">This is where Lefty's shines. Most of the shop's reviews come from parents, and the same things come up again and again.</p>
-        <ul class="kids__list">
-          <li><strong>Patient barbers.</strong> No rushing, and plenty of chatting to keep little ones calm.</li>
-          <li><strong>Kids' cuts are $20</strong> for 12 and under.</li>
-          <li><strong>Wheelchair accessible.</strong> Your child can stay in their chair for the whole cut.</li>
-          <li><strong>Designs from $7</strong> if they want something extra.</li>
-        </ul>
-        <a class="btn" href="#barbers">Book a kids' cut</a>
-      </div>
-      <div class="kids__quotes">
-        <blockquote class="review">
-          <p>"My five year old son normally cries during all of his haircuts. He walked in and spent the entire haircut chatting and laughing."</p>
-          <footer>Parent, Google review</footer>
-        </blockquote>
-        <blockquote class="review">
-          <p>"It was my two year old's first hair cut as well and couldn't have asked for a better experience."</p>
-          <footer>Parent, Google review</footer>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="work" data-gallery>
-    <div class="wrap">
-      <h2>Fresh cuts</h2>
-      <p class="section__intro">A few recent cuts from the chair.</p>
-      <div class="gallery">
-        <figure data-photo><img src="img/cut-1.jpg" alt="Recent haircut at Lefty's" onerror="hidePhoto(this)"></figure>
-        <figure data-photo><img src="img/cut-2.jpg" alt="Recent haircut at Lefty's" onerror="hidePhoto(this)"></figure>
-        <figure data-photo><img src="img/cut-3.jpg" alt="Recent haircut at Lefty's" onerror="hidePhoto(this)"></figure>
-        <figure data-photo><img src="img/cut-4.jpg" alt="Recent haircut at Lefty's" onerror="hidePhoto(this)"></figure>
+      <div class="board__foot">
+        <a class="btn btn--big" href="#barbers">Book a cut</a>
+        <p class="board__note">Prices can vary a little between barbers. Your barber's booking page shows their exact prices.</p>
       </div>
     </div>
   </section>
@@ -343,6 +372,7 @@ function hidePhoto(img){
       <div class="score">
         <div><strong>4.9</strong>on Google</div>
         <div><strong>5.0</strong>on Booksy</div>
+        <div><strong>Best of 2024</strong>Centerville</div>
       </div>
       <div class="reviews">
         <blockquote class="review">
@@ -358,6 +388,46 @@ function hidePhoto(img){
           <footer>Google review</footer>
         </blockquote>
       </div>
+    </div>
+  </section>
+
+  <section class="section band" id="community">
+    <div class="wrap give">
+      <figure class="give__photo"><img src="img/homefull.jpg" alt="Homefull donation barrel inside Lefty's Barbershop" loading="lazy"></figure>
+      <div>
+        <h2>Giving back to Centerville</h2>
+        <p class="section__intro">Lefty's keeps a donation barrel in the shop for Homefull, which helps neighbors with housing, food and jobs. Around Thanksgiving, the shop also raised money for local families.</p>
+        <a class="btn btn--ghost" href="https://instagram.com/leftysbarbershopcenterville" target="_blank" rel="noopener">Follow along on Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Good to know</h2>
+      <div class="faq">
+        <details>
+          <summary>Do you take walk-ins?</summary>
+          <p>Yes, when there's room. Appointments come first, so booking online is the surest way to get in.</p>
+        </details>
+        <details>
+          <summary>Can I pay with a card?</summary>
+          <p>The shop is cash only, but there's an ATM right inside.</p>
+        </details>
+        <details>
+          <summary>Can my child get their first haircut here?</summary>
+          <p>Absolutely. Lefty's cuts plenty of first haircuts, and kids 12 and under are $20.</p>
+        </details>
+        <details>
+          <summary>Is the shop wheelchair accessible?</summary>
+          <p>Yes. The barbers can even cut hair without moving someone out of their wheelchair.</p>
+        </details>
+        <details>
+          <summary>How do I book with a specific barber?</summary>
+          <p>Pick Lefty, Kayla or Blake above. Each one has their own booking page with open times.</p>
+        </details>
+      </div>
+      <div class="faq__cta"><a class="btn" href="#barbers">Book a cut</a></div>
     </div>
   </section>
 
@@ -379,10 +449,9 @@ function hidePhoto(img){
             <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
           </tbody>
         </table>
-        <ul class="notes">
+        <ul class="checks">
           <li class="cash">Cash only, with an ATM on site</li>
           <li>Wheelchair accessible</li>
-          <li>Kids welcome, including first haircuts</li>
           <li>Parking available</li>
         </ul>
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=40+E+Franklin+St+Centerville+OH+45459" target="_blank" rel="noopener">Get directions</a>
@@ -395,9 +464,11 @@ function hidePhoto(img){
 
 </main>
 
+<div class="signoff"><p>Fresh cuts, good conversation. See you on Franklin Street.</p></div>
+
 <div class="sticky" aria-label="Quick actions">
   <a class="btn" href="#barbers">Book a cut</a>
-  <a class="btn btn--ghost sticky__call" href="tel:+19373973412">Call</a>
+  <a class="btn btn--ghost" href="tel:+19373973412">Call</a>
 </div>
 
 <footer class="footer">
