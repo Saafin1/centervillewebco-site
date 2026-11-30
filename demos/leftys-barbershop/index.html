@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo – Lefty's Barbershop Centerville</title>
+<meta name="description" content="Lefty's Barbershop, 40 E Franklin St in Centerville, Ohio. Haircuts, fades, beard trims and hot towel shaves. Book with Lefty, Kayla or Blake.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --paper:#F4EEE2;
+  --paper-2:#EBE2D0;
+  --ink:#17233A;
+  --ink-deep:#0F1828;
+  --red:#B3262E;
+  --red-dark:#8E1D24;
+  --brass:#A8834A;
+  --line:#D9CDB6;
+  --muted:#5B6476;
+  --sign:"Alfa Slab One", Georgia, serif;
+  --body:"Libre Franklin", system-ui, sans-serif;
+  --wrap:1080px;
+  --radius:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--sign);font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(2rem,5vw,2.8rem)}
+.section{padding:72px 0}
+.section--flush{padding-top:0}
+.visit__address{margin:14px 0 6px}
+.visit__phone{margin:0 0 16px}
+.section__intro{max-width:560px;color:var(--muted);margin:12px 0 36px}
+
+/* ---------- Demo bar ---------- */
+.demo{background:var(--ink-deep);color:#fff;text-align:center;font-size:.85rem;padding:7px 12px;letter-spacing:.02em}
+.demo a{color:#fff}
+
+/* ---------- Header ---------- */
+.header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{font-family:var(--sign);font-size:1.35rem;text-decoration:none;color:var(--ink)}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{text-decoration:none;font-weight:500;font-size:.95rem}
+.nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:var(--radius);border:2px solid var(--red);transition:background .15s}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav__link{display:none}
+@media (min-width:760px){.nav__link{display:inline}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero__grid{display:grid;grid-template-columns:1fr;gap:32px;padding:56px 44px 64px 20px}
+.hero__kicker{font-weight:600;color:var(--red);margin:0 0 14px}
+.hero h1{font-size:clamp(3rem,11vw,6.2rem);letter-spacing:-.01em}
+.hero h1 span{display:block;font-size:.42em;letter-spacing:.06em;color:var(--brass);margin-top:10px}
+.hero__lede{font-size:1.15rem;max-width:30ch;margin:22px 0 28px}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero__facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:28px 0 0;padding:0;list-style:none;font-size:.95rem;color:var(--muted)}
+.hero__facts strong{color:var(--ink)}
+.hero__photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--paper-2);border:1px solid var(--line)}
+.hero__photo img{width:100%;height:100%;object-fit:cover}
+/* The barber pole: the one moving thing on the page */
+.pole{position:absolute;top:0;bottom:0;right:0;width:22px;border-left:3px solid var(--ink);
+  background:repeating-linear-gradient(135deg,var(--red) 0 18px,#fff 18px 36px,var(--ink) 36px 54px,#fff 54px 72px);
+  background-size:100% 204px;animation:pole 6s linear infinite}
+@keyframes pole{to{background-position:0 204px}}
+@media (prefers-reduced-motion:reduce){.pole{animation:none}}
+@media (min-width:860px){
+  .hero__grid{grid-template-columns:1.15fr .85fr;align-items:center;padding:80px 20px 88px}
+  .pole{width:30px}
+}
+
+/* ---------- Barbers ---------- */
+.barbers{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:760px){.barbers{grid-template-columns:repeat(3,1fr)}}
+.barber{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.barber__photo{aspect-ratio:4/3;background:var(--paper-2)}
+.barber__photo img{width:100%;height:100%;object-fit:cover}
+.barber__initial{display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--sign);font-size:4.5rem;color:var(--brass)}
+.barber__body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.barber h3{font-size:1.6rem}
+.barber__nick{color:var(--muted);font-size:.95rem;margin:0}
+.barber__rating{margin:0;font-weight:600;font-size:.95rem}
+.barber__rating .stars{color:var(--brass);letter-spacing:1px}
+.barber__links{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.barber__ig{font-size:.9rem;color:var(--muted)}
+
+/* ---------- Price board ---------- */
+.board-section{background:var(--ink);color:var(--paper)}
+.board-section .section__intro{color:#C9CFDA}
+.board{display:grid;gap:8px 56px;grid-template-columns:1fr}
+@media (min-width:760px){.board{grid-template-columns:1fr 1fr}}
+.board h3{font-size:1.3rem;color:var(--brass);margin:18px 0 6px}
+.price{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.price__name{font-weight:500}
+.price__name small{display:block;color:#AEB6C4;font-size:.85rem;font-weight:400}
+.price__dots{flex:1;border-bottom:2px dotted #4A5873;transform:translateY(-4px)}
+.price__amount{font-family:var(--sign);font-size:1.25rem;white-space:nowrap}
+.board__note{margin-top:28px;color:#C9CFDA;font-size:.95rem}
+
+/* ---------- Gallery (hides itself until photos exist) ---------- */
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.gallery figure{margin:0;aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;background:var(--paper-2)}
+.gallery img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Reviews ---------- */
+.reviews{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:860px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.review{margin:0;background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:0 0 var(--radius) var(--radius);padding:22px}
+.review p{margin:0 0 12px}
+.review footer{color:var(--muted);font-size:.9rem}
+.score{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0 0 32px}
+.score div{font-size:.95rem;color:var(--muted)}
+.score strong{display:block;font-family:var(--sign);font-weight:400;font-size:2rem;color:var(--ink)}
+
+/* ---------- Visit ---------- */
+.visit{display:grid;gap:32px;grid-template-columns:1fr}
+@media (min-width:860px){.visit{grid-template-columns:1fr 1.1fr}}
+.hours{width:100%;border-collapse:collapse;margin:16px 0 24px}
+.hours th,.hours td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);font-weight:400}
+.hours td{text-align:right}
+.hours tr.is-today th,.hours tr.is-today td{font-weight:700;color:var(--red)}
+.open-now{display:inline-block;font-weight:600;font-size:.9rem;padding:4px 10px;border-radius:99px;background:var(--paper-2)}
+.open-now.is-open{background:#DDEBD9;color:#25562B}
+.notes{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.notes li{padding-left:22px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--red);border-radius:2px}
+.notes li.cash::before{background:var(--brass)}
+.map{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-height:340px;background:var(--paper-2)}
+.map iframe{display:block;width:100%;height:100%;min-height:340px;border:0}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--ink-deep);color:#C9CFDA;padding:40px 0;font-size:.95rem}
+.footer__inner{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.footer .brand{color:#fff}
+.footer a{color:#fff}
+</style>
+<script>
+/* Remove a gallery photo that hasn't been added yet; hide the section if none are left. */
+function hidePhoto(img){
+  var fig = img.closest('[data-photo]');
+  var section = img.closest('[data-gallery]');
+  if (fig) fig.remove();
+  if (section && !section.querySelector('[data-photo]')) section.remove();
+}
+</script>
+</head>
+<body>
+
+<div class="demo">DEMO · made by <a href="/">Centerville Web Co.</a></div>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="#top">Lefty's</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="#barbers">Barbers</a>
+      <a class="nav__link" href="#prices">Prices</a>
+      <a class="nav__link" href="#visit">Hours &amp; map</a>
+      <a class="btn" href="#barbers">Book a cut</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__kicker">40 E. Franklin Street · Centerville, Ohio</p>
+        <h1>Lefty's<span>Barbershop</span></h1>
+        <p class="hero__lede">Modest, edgy and family friendly, in the heart of Centerville.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#barbers">Book a cut</a>
+          <a class="btn btn--ghost" href="tel:+19373973412">Call (937) 397-3412</a>
+        </div>
+        <ul class="hero__facts">
+          <li><strong>700+</strong> five-star reviews on Booksy</li>
+          <li><strong>Walk-ins</strong> welcome when there's room</li>
+          <li><strong>Cash only</strong>, ATM on site</li>
+        </ul>
+      </div>
+      <figure class="hero__photo" data-photo>
+        <img src="img/shop.jpg" alt="Inside Lefty's Barbershop" onerror="this.closest('[data-photo]').remove()">
+      </figure>
+    </div>
+    <div class="pole" aria-hidden="true"></div>
+  </section>
+
+  <section class="section" id="barbers">
+    <div class="wrap">
+      <h2>Pick your barber</h2>
+      <p class="section__intro">Each barber keeps their own schedule. Tap a name to see open times and book online.</p>
+      <div class="barbers">
+
+        <article class="barber">
+          <div class="barber__photo"><img src="img/lefty.jpg" alt="Alex &quot;Lefty&quot; Baughn" onerror="this.outerHTML='&lt;div class=&quot;barber__initial&quot; aria-hidden=&quot;true&quot;&gt;L&lt;/div&gt;'"></div>
+          <div class="barber__body">
+            <h3>Lefty</h3>
+            <p class="barber__nick">Alex Baughn</p>
+            <p class="barber__rating"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · 625 reviews</p>
+            <div class="barber__links">
+              <a class="btn" href="https://booksy.com/en-us/dl/show-business/154414" target="_blank" rel="noopener">Book with Lefty</a>
+              <a class="barber__ig" href="https://instagram.com/leftythebarber86" target="_blank" rel="noopener">@leftythebarber86</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="barber">
+          <div class="barber__photo"><img src="img/kayla.jpg" alt="Kayla" onerror="this.outerHTML='&lt;div class=&quot;barber__initial&quot; aria-hidden=&quot;true&quot;&gt;K&lt;/div&gt;'"></div>
+          <div class="barber__body">
+            <h3>Kayla</h3>
+            <p class="barber__nick">Cuts, beards and waxing</p>
+            <p class="barber__rating"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · 55 reviews</p>
+            <div class="barber__links">
+              <a class="btn" href="https://booksy.com/en-us/dl/show-business/1565192" target="_blank" rel="noopener">Book with Kayla</a>
+              <a class="barber__ig" href="https://instagram.com/kaylakutss" target="_blank" rel="noopener">@kaylakutss</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="barber">
+          <div class="barber__photo"><img src="img/blake.jpg" alt="Blake" onerror="this.outerHTML='&lt;div class=&quot;barber__initial&quot; aria-hidden=&quot;true&quot;&gt;B&lt;/div&gt;'"></div>
+          <div class="barber__body">
+            <h3>Blake</h3>
+            <p class="barber__nick">Fades, tapers and kids' cuts</p>
+            <p class="barber__rating"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · 70 reviews</p>
+            <div class="barber__links">
+              <a class="btn" href="https://booksy.com/en-us/dl/show-business/1704504" target="_blank" rel="noopener">Book with Blake</a>
+              <a class="barber__ig" href="https://instagram.com/bladedbyblake" target="_blank" rel="noopener">@bladedbyblake</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section board-section" id="prices">
+    <div class="wrap">
+      <h2>Prices</h2>
+      <p class="section__intro">Cash only. There's an ATM in the shop.</p>
+      <div class="board">
+        <div>
+          <h3>Cuts</h3>
+          <div class="price"><span class="price__name">Haircut<small>Traditional cut, skin fade or taper</small></span><span class="price__dots"></span><span class="price__amount">$25</span></div>
+          <div class="price"><span class="price__name">Kids' cut<small>12 and under</small></span><span class="price__dots"></span><span class="price__amount">$20</span></div>
+          <div class="price"><span class="price__name">Haircut &amp; beard trim</span><span class="price__dots"></span><span class="price__amount">$30</span></div>
+          <div class="price"><span class="price__name">Bald fade<small>Straight razor</small></span><span class="price__dots"></span><span class="price__amount">$30</span></div>
+          <div class="price"><span class="price__name">Designs<small>Price depends on the design</small></span><span class="price__dots"></span><span class="price__amount">from $7</span></div>
+          <h3>The works</h3>
+          <div class="price"><span class="price__name">Haircut, beard, shave, facial &amp; eyebrows</span><span class="price__dots"></span><span class="price__amount">$60</span></div>
+        </div>
+        <div>
+          <h3>Shaves &amp; beards</h3>
+          <div class="price"><span class="price__name">Beard trim<small>With razor line-up</small></span><span class="price__dots"></span><span class="price__amount">$15</span></div>
+          <div class="price"><span class="price__name">Hot towel shave</span><span class="price__dots"></span><span class="price__amount">$25</span></div>
+          <div class="price"><span class="price__name">Hot towel head shave<small>Straight razor</small></span><span class="price__dots"></span><span class="price__amount">from $25</span></div>
+          <h3>Extras</h3>
+          <div class="price"><span class="price__name">Hot towel facial</span><span class="price__dots"></span><span class="price__amount">$20</span></div>
+          <div class="price"><span class="price__name">Eyebrows<small>Straight razor or wax</small></span><span class="price__dots"></span><span class="price__amount">$10</span></div>
+          <div class="price"><span class="price__name">Wax bundle<small>Eyebrow, lip and chin, with Kayla</small></span><span class="price__dots"></span><span class="price__amount">$25</span></div>
+        </div>
+      </div>
+      <p class="board__note">Prices can vary a little between barbers. Your barber's booking page shows their exact prices.</p>
+    </div>
+  </section>
+
+  <section class="section" id="work" data-gallery>
+    <div class="wrap">
+      <h2>Fresh cuts</h2>
+      <p class="section__intro">A few recent cuts from the chair.</p>
+      <div class="gallery">
+        <figure data-photo><img src="img/cut-1.jpg" alt="Recent haircut at Lefty's" onerror="hidePhoto(this)"></figure>
+        <figure data-photo><img src="img/cut-2.jpg" alt="Recent haircut at Lefty's" onerror="hidePhoto(this)"></figure>
+        <figure data-photo><img src="img/cut-3.jpg" alt="Recent haircut at Lefty's" onerror="hidePhoto(this)"></figure>
+        <figure data-photo><img src="img/cut-4.jpg" alt="Recent haircut at Lefty's" onerror="hidePhoto(this)"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <h2>What families say</h2>
+      <div class="score">
+        <div><strong>4.9</strong>on Google</div>
+        <div><strong>5.0</strong>on Booksy</div>
+      </div>
+      <div class="reviews">
+        <blockquote class="review">
+          <p>"My five year old son normally cries during all of his haircuts. He walked in and spent the entire haircut chatting and laughing."</p>
+          <footer>Google review</footer>
+        </blockquote>
+        <blockquote class="review">
+          <p>"My son is in a wheelchair and Lefty was able to do a full service cut, hot towel shave, etc. without having to transfer my son to his barber stool."</p>
+          <footer>Google review</footer>
+        </blockquote>
+        <blockquote class="review">
+          <p>"We've been to multiple barbers over the years and Blake is the only one my kid said he will trust with his hair from now on."</p>
+          <footer>Google review</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush" id="visit">
+    <div class="wrap visit">
+      <div>
+        <h2>Come on in</h2>
+        <p class="visit__address">40 E. Franklin Street<br>Centerville, OH 45459</p>
+        <p class="visit__phone"><a href="tel:+19373973412">(937) 397-3412</a></p>
+        <span class="open-now" data-open-now>Hours</span>
+        <table class="hours" aria-label="Opening hours">
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td>10 am – 7 pm</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td>10 am – 7 pm</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>12 – 6 pm</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>10 am – 7 pm</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>10 am – 7 pm</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>10 am – 2 pm</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+        <ul class="notes">
+          <li class="cash">Cash only, with an ATM on site</li>
+          <li>Wheelchair accessible</li>
+          <li>Kids welcome, including first haircuts</li>
+          <li>Parking available</li>
+        </ul>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=40+E+Franklin+St+Centerville+OH+45459" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div class="map">
+        <iframe title="Map to Lefty's Barbershop" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=40+E+Franklin+St,+Centerville,+OH+45459&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <div class="brand">Lefty's Barbershop</div>
+      <div>40 E. Franklin St, Centerville, OH · <a href="tel:+19373973412">(937) 397-3412</a></div>
+    </div>
+    <div>
+      <a href="https://instagram.com/leftysbarbershopcenterville" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="https://www.facebook.com/alex.baughn.5" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Highlight today's hours and show whether the shop is open right now (Ohio time). */
+(function(){
+  var HOURS = {0:null,1:[10,19],2:[10,19],3:[12,18],4:[10,19],5:[10,19],6:[10,14]};
+  var now;
+  try {
+    now = new Date(new Date().toLocaleString('en-US', {timeZone:'America/New_York'}));
+  } catch (e) { now = new Date(); }
+  var day = now.getDay();
+  var hour = now.getHours() + now.getMinutes() / 60;
+  var row = document.querySelector('[data-day="' + day + '"]');
+  if (row) row.classList.add('is-today');
+  var badge = document.querySelector('[data-open-now]');
+  var h = HOURS[day];
+  if (!badge) return;
+  if (h && hour >= h[0] && hour < h[1]) {
+    badge.textContent = 'Open now';
+    badge.classList.add('is-open');
+  } else {
+    badge.textContent = 'Closed right now';
+  }
+})();
+</script>
+</body>
+</html>
