@@ -6,6 +6,17 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Demo – Lefty's Barbershop | Centerville's family barbershop</title>
 <meta name="description" content="Lefty's Barbershop, 40 E Franklin St in Centerville, Ohio. Fresh cuts for the whole family since 2023. Book with Lefty, Kayla or Blake.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lefty's Barbershop · Centerville, Ohio">
+<meta property="og:description" content="Fresh cuts for the whole family on Franklin Street. Book with Lefty, Kayla or Blake.">
+<meta property="og:url" content="https://centervillewebco.netlify.app/demos/leftys-barbershop/">
+<meta property="og:image" content="https://centervillewebco.netlify.app/demos/leftys-barbershop/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lefty's Barbershop, 40 E Franklin St, Centerville, Ohio">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -102,6 +113,8 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
 .perk--navy{background:var(--ink);color:#fff}
 .perk--brass{background:var(--brass-light);color:var(--ink-deep)}
 .perk--paper{background:#fff;color:var(--ink)}
+.perk--link{text-decoration:none;transition:background .15s}
+.perk--link:hover{background:var(--red-dark);border-color:var(--red-dark)}
 
 /* ---------- Barbers ---------- */
 .barbers{display:grid;gap:20px;grid-template-columns:1fr}
@@ -117,7 +130,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
 .barber__nick{color:var(--muted);font-size:.95rem;margin:0}
 .barber__about{margin:2px 0 4px;font-size:.97rem}
 .barber__rating{margin:0;font-weight:600;font-size:.95rem}
-.barber__rating .stars{color:var(--brass);letter-spacing:1px}
+.barber__rating .stars{color:#86662F;letter-spacing:1px}
 .barber__links{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:10px}
 .barber__ig{font-size:.9rem;color:var(--muted)}
 
@@ -125,10 +138,8 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
 .cuts{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
 .cut{position:relative;border-radius:var(--card);overflow:hidden;aspect-ratio:1/1;background:var(--paper-2);border:2px solid var(--ink)}
 .cut img{width:100%;height:100%;object-fit:cover}
-.cut--fit{background:#DCD8D2}
-.cut--fit img{object-fit:contain}
 .cut figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink-deep);color:#fff;font-size:.8rem;font-weight:600;padding:4px 9px;border-radius:99px}
-@media (max-width:559px){.cuts{grid-template-columns:1fr 1fr}.cut:last-child{grid-column:span 2;aspect-ratio:2/1}}
+@media (max-width:559px){.cuts{grid-template-columns:1fr 1fr}.cut:last-child{grid-column:span 2;aspect-ratio:4/3}.cut:last-child img{object-position:center 60%}}
 
 /* ---------- Tinted band (kids, giving back) ---------- */
 .band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -237,7 +248,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
         <p class="hero__lede">Centerville's family barbershop on Franklin Street since 2023. From first haircuts to hot towel shaves.</p>
         <div class="hero__actions">
           <a class="btn btn--big" href="#barbers">Book a cut</a>
-          <a class="btn btn--light" href="tel:+19373973412">Call (937) 397-3412</a>
+          <a class="btn btn--light" href="tel:+19373973412">Call&nbsp;(937)&nbsp;397&#8209;3412</a>
         </div>
         <div class="sticker"><strong>Best of 2024</strong>Centerville, for customer reviews</div>
       </div>
@@ -247,17 +258,17 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
 
   <div class="wrap">
     <div class="perks">
-      <div class="perk perk--red">
+      <a class="perk perk--red perk--link" href="#barbers">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M17 32 36 6M31 32 12 6"/></svg>
         <p>Book online in a minute</p>
-      </div>
+      </a>
       <div class="perk perk--navy">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="17.5" cy="20" r="1.6" fill="currentColor"/><circle cx="30.5" cy="20" r="1.6" fill="currentColor"/><path d="M16 29c4 5 12 5 16 0"/></svg>
         <p>Kids and first haircuts welcome</p>
       </div>
       <div class="perk perk--brass">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="m24 5 5.6 11.6 12.7 1.7-9.3 8.8 2.3 12.6L24 33.6l-11.3 6.1L15 27.1l-9.3-8.8 12.7-1.7z"/></svg>
-        <p>700+ five-star reviews</p>
+        <p>5.0 stars, 700+ reviews</p>
       </div>
       <div class="perk perk--paper">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="3"/><circle cx="24" cy="24" r="6"/></svg>
@@ -278,7 +289,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
             <h3>Lefty</h3>
             <p class="barber__nick">Alex Baughn</p>
             <p class="barber__about">Known for calming nervous kids and first-timers. Parents say he once gave a full cut and hot towel shave without moving their son out of his wheelchair.</p>
-            <p class="barber__rating"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · 625 reviews</p>
+            <p class="barber__rating"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · 600+ reviews</p>
             <div class="barber__links">
               <a class="btn" href="https://booksy.com/en-us/dl/show-business/154414" target="_blank" rel="noopener">Book with Lefty</a>
               <a class="barber__ig" href="https://instagram.com/leftythebarber86" target="_blank" rel="noopener">@leftythebarber86</a>
@@ -292,7 +303,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
             <h3>Kayla</h3>
             <p class="barber__nick">Cuts, beards and waxing</p>
             <p class="barber__about">Haircuts and beard trims, plus the shop's eyebrow, lip and chin waxing. Book her for the full wax bundle.</p>
-            <p class="barber__rating"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · 55 reviews</p>
+            <p class="barber__rating"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · 50+ reviews</p>
             <div class="barber__links">
               <a class="btn" href="https://booksy.com/en-us/dl/show-business/1565192" target="_blank" rel="noopener">Book with Kayla</a>
               <a class="barber__ig" href="https://instagram.com/kaylakutss" target="_blank" rel="noopener">@kaylakutss</a>
@@ -325,7 +336,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
       <div class="cuts">
         <figure class="cut"><img src="img/cut-lefty.jpg" alt="Clean low fade with a sharp line-up" loading="lazy"><figcaption>by Lefty</figcaption></figure>
         <figure class="cut"><img src="img/cut-kayla.jpg" alt="Textured cut with a full, shaped beard" loading="lazy"><figcaption>by Kayla</figcaption></figure>
-        <figure class="cut cut--fit"><img src="img/blake-work.jpg" alt="Before and after: a long, shaggy cut turned into a clean, short taper" loading="lazy"><figcaption>by Blake</figcaption></figure>
+        <figure class="cut"><img src="img/cut-blake.jpg" alt="Slicked-back taper with a long, full beard" loading="lazy"><figcaption>by Blake</figcaption></figure>
       </div>
     </div>
   </section>
@@ -459,7 +470,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
       <div>
         <h2>Come on in</h2>
         <p class="visit__address">40 E. Franklin Street<br>Centerville, OH 45459</p>
-        <p class="visit__phone"><a href="tel:+19373973412">(937) 397-3412</a></p>
+        <p class="visit__phone"><a href="tel:+19373973412">(937)&nbsp;397&#8209;3412</a></p>
         <span class="open-now" data-open-now>Hours</span>
         <table class="hours" aria-label="Opening hours">
           <tbody>
@@ -489,20 +500,19 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
 
 <div class="signoff"><p>Fresh cuts, good conversation. See you on Franklin Street.</p></div>
 
-<div class="sticky" aria-label="Quick actions">
+<nav class="sticky" aria-label="Quick actions">
   <a class="btn" href="#barbers">Book a cut</a>
   <a class="btn btn--ghost" href="tel:+19373973412">Call</a>
-</div>
+</nav>
 
 <footer class="footer">
   <div class="wrap footer__inner">
     <div>
       <div class="brand">Lefty's Barbershop</div>
-      <div>40 E. Franklin St, Centerville, OH · <a href="tel:+19373973412">(937) 397-3412</a></div>
+      <div>40 E. Franklin St, Centerville, OH · <a href="tel:+19373973412">(937)&nbsp;397&#8209;3412</a></div>
     </div>
     <div>
-      <a href="https://instagram.com/leftysbarbershopcenterville" target="_blank" rel="noopener">Instagram</a> ·
-      <a href="https://www.facebook.com/alex.baughn.5" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://instagram.com/leftysbarbershopcenterville" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
 </footer>
