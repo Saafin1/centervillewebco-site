@@ -109,6 +109,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
 .barber{background:#fff;border:1px solid var(--line);border-radius:var(--card);overflow:hidden;display:flex;flex-direction:column}
 .barber__photo{position:relative;aspect-ratio:4/3;background:var(--paper-2)}
 .barber__photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.barber__photo--person img{object-position:center 15%}
 .barber__photo figcaption{position:absolute;left:10px;bottom:10px;background:var(--ink-deep);color:#fff;font-size:.8rem;font-weight:600;padding:4px 9px;border-radius:99px}
 .barber__initial{display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--sign);font-size:4.5rem;color:var(--brass)}
 .barber__body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -119,6 +120,15 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
 .barber__rating .stars{color:var(--brass);letter-spacing:1px}
 .barber__links{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:10px}
 .barber__ig{font-size:.9rem;color:var(--muted)}
+
+/* ---------- Fresh cuts ---------- */
+.cuts{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.cut{position:relative;border-radius:var(--card);overflow:hidden;aspect-ratio:1/1;background:var(--paper-2);border:2px solid var(--ink)}
+.cut img{width:100%;height:100%;object-fit:cover}
+.cut--fit{background:#DCD8D2}
+.cut--fit img{object-fit:contain}
+.cut figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink-deep);color:#fff;font-size:.8rem;font-weight:600;padding:4px 9px;border-radius:99px}
+@media (max-width:559px){.cuts{grid-template-columns:1fr 1fr}.cut:last-child{grid-column:span 2;aspect-ratio:2/1}}
 
 /* ---------- Tinted band (kids, giving back) ---------- */
 .band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -208,6 +218,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
     <a class="brand" href="#top">Lefty's Barbershop</a>
     <nav class="nav" aria-label="Main">
       <a class="nav__link" href="#barbers">Barbers</a>
+      <a class="nav__link" href="#work">Cuts</a>
       <a class="nav__link" href="#prices">Prices</a>
       <a class="nav__link" href="#faq">FAQ</a>
       <a class="nav__link" href="#visit">Hours &amp; map</a>
@@ -262,7 +273,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
       <div class="barbers">
 
         <article class="barber">
-          <div class="barber__photo"><div class="barber__initial" aria-hidden="true">L</div></div>
+          <figure class="barber__photo"><img src="img/lefty-chair.jpg" alt="Lefty's barber chair in the shop"><figcaption>Lefty's chair</figcaption></figure>
           <div class="barber__body">
             <h3>Lefty</h3>
             <p class="barber__nick">Alex Baughn</p>
@@ -276,7 +287,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
         </article>
 
         <article class="barber">
-          <figure class="barber__photo"><img src="img/kayla.jpg" alt="Kayla standing beside a smiling client in her barber chair"></figure>
+          <figure class="barber__photo"><img src="img/kayla-station.jpg" alt="Kayla's station with her pink neon name sign"><figcaption>Kayla's station</figcaption></figure>
           <div class="barber__body">
             <h3>Kayla</h3>
             <p class="barber__nick">Cuts, beards and waxing</p>
@@ -290,7 +301,7 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
         </article>
 
         <article class="barber">
-          <figure class="barber__photo"><img src="img/blake-work.jpg" alt="Before and after: a long, shaggy cut turned into a clean, short taper"><figcaption>Blake's work</figcaption></figure>
+          <figure class="barber__photo barber__photo--person"><img src="img/blake.jpg" alt="Blake standing behind his barber chair"></figure>
           <div class="barber__body">
             <h3>Blake</h3>
             <p class="barber__nick">Fades, tapers and kids' cuts</p>
@@ -303,6 +314,18 @@ h2{font-size:clamp(2rem,5vw,2.8rem)}
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush" id="work">
+    <div class="wrap">
+      <h2>Fresh cuts</h2>
+      <p class="section__intro">Recent work from each chair.</p>
+      <div class="cuts">
+        <figure class="cut"><img src="img/cut-lefty.jpg" alt="Clean low fade with a sharp line-up" loading="lazy"><figcaption>by Lefty</figcaption></figure>
+        <figure class="cut"><img src="img/cut-kayla.jpg" alt="Textured cut with a full, shaped beard" loading="lazy"><figcaption>by Kayla</figcaption></figure>
+        <figure class="cut cut--fit"><img src="img/blake-work.jpg" alt="Before and after: a long, shaggy cut turned into a clean, short taper" loading="lazy"><figcaption>by Blake</figcaption></figure>
       </div>
     </div>
   </section>
