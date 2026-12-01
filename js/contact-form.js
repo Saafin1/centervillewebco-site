@@ -62,7 +62,7 @@
       })
       .catch(function () {
         setSending(false);
-        showError("That didn't send. Please email us at " + CONTACT_EMAIL + " instead.");
+        showError("That didn't send. Please email me at " + CONTACT_EMAIL + " instead.");
       });
   });
 })();
