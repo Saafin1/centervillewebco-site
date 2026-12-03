@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sample barbershop website | Centerville Web Co.</title>
+<meta name="description" content="A sample barbershop website made by Centerville Web Co. The shop, names and prices are examples.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sample barbershop website by Centerville Web Co.">
+<meta property="og:description" content="See what a website for your barbershop could look like.">
+<meta property="og:url" content="https://centervillewebco.netlify.app/demos/sample-barbershop/">
+<meta property="og:image" content="https://centervillewebco.netlify.app/demos/sample-barbershop/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sample barbershop website by Centerville Web Co.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --paper:#F4EEE2;
+  --paper-2:#EBE2D0;
+  --ink:#17233A;
+  --ink-deep:#0F1828;
+  --red:#B3262E;
+  --red-dark:#8E1D24;
+  --brass:#A8834A;
+  --brass-light:#E2C48C;
+  --line:#D9CDB6;
+  --muted:#5B6476;
+  --sign:"Alfa Slab One", Georgia, serif;
+  --body:"Libre Franklin", system-ui, sans-serif;
+  --wrap:1080px;
+  --radius:6px;
+  --card:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+img{max-width:100%;display:block}
+figure{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--sign);font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(2rem,5vw,2.8rem)}
+.section{padding:72px 0}
+.section--flush{padding-top:0}
+.section__intro{max-width:560px;color:var(--muted);margin:12px 0 36px}
+
+/* ---------- Demo bar ---------- */
+.demo{background:var(--ink-deep);color:#fff;text-align:center;font-size:.85rem;padding:7px 12px;letter-spacing:.02em}
+.demo a{color:#fff}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:var(--radius);border:2px solid var(--red);transition:background .15s}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn--big{font-size:1.15rem;padding:16px 30px}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn--light{background:transparent;color:#fff;border-color:#fff}
+.btn--light:hover{background:#fff;color:var(--ink);border-color:#fff}
+
+/* ---------- Header ---------- */
+.header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{font-family:var(--sign);font-size:1.35rem;text-decoration:none;color:var(--ink)}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{text-decoration:none;font-weight:500;font-size:.95rem}
+.nav a:hover{color:var(--red)}
+.nav a.btn{color:#fff}
+.nav__link{display:none}
+.nav__book{display:none}
+@media (min-width:760px){.nav__link{display:inline}.nav__book{display:inline-flex}}
+
+/* ---------- Hero: shop photo behind the headline ---------- */
+.hero{position:relative;background:var(--ink-deep);color:#fff;overflow:hidden}
+.hero__photo{position:absolute;inset:0}
+.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero__photo::after{content:"";position:absolute;inset:0;background:rgb(15 24 40 / 72%)}
+.hero__inner{position:relative;padding:56px 48px 64px 20px;max-width:var(--wrap);margin:0 auto}
+.hero__shop{font-family:var(--sign);font-size:1.25rem;color:var(--brass-light);margin:0 0 14px}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);max-width:12ch}
+.hero__lede{font-size:1.15rem;max-width:34ch;margin:20px 0 30px;color:#E6E9EF}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px}
+.sticker{position:relative;display:inline-block;margin:34px 0 0;transform:rotate(-5deg);background:var(--brass-light);color:var(--ink-deep);font-weight:700;font-size:.95rem;line-height:1.25;padding:10px 16px;border:2px solid var(--ink-deep);border-radius:8px;box-shadow:4px 4px 0 var(--ink-deep)}
+.sticker strong{display:block;font-family:var(--sign);font-weight:400;font-size:1.25rem}
+.pole{position:absolute;top:0;bottom:0;right:0;width:22px;border-left:3px solid var(--ink-deep);
+  background:repeating-linear-gradient(135deg,var(--red) 0 18px,#fff 18px 36px,var(--ink) 36px 54px,#fff 54px 72px);
+  background-size:100% 204px;animation:pole 6s linear infinite}
+@keyframes pole{to{background-position:0 204px}}
+@media (prefers-reduced-motion:reduce){.pole{animation:none}}
+@media (min-width:860px){
+  .hero__photo{left:auto;width:44%}
+  .hero__photo::after{background:linear-gradient(90deg,var(--ink-deep) 0,rgb(15 24 40 / 15%) 35%,rgb(15 24 40 / 0%) 100%)}
+  .hero__inner{padding:96px 20px 104px}
+  .hero__copy{max-width:56%}
+  .pole{width:30px}
+}
+
+/* ---------- Perk cards ---------- */
+.perks{display:grid;gap:14px;grid-template-columns:1fr 1fr;padding:28px 0}
+@media (min-width:860px){.perks{grid-template-columns:repeat(4,1fr);gap:18px;padding:40px 0}}
+.perk{border-radius:var(--card);padding:22px 18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;border:2px solid var(--ink)}
+.perk svg{width:46px;height:46px}
+.perk p{margin:0;font-family:var(--sign);font-size:1.12rem;line-height:1.2}
+.perk--red{background:var(--red);color:#fff;border-color:var(--red)}
+.perk--navy{background:var(--ink);color:#fff}
+.perk--brass{background:var(--brass-light);color:var(--ink-deep)}
+.perk--paper{background:#fff;color:var(--ink)}
+.perk--link{text-decoration:none;transition:background .15s}
+.perk--link:hover{background:var(--red-dark);border-color:var(--red-dark)}
+
+/* ---------- Barbers ---------- */
+.barbers{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:760px){.barbers{grid-template-columns:repeat(3,1fr)}}
+.barber{background:#fff;border:1px solid var(--line);border-radius:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.barber__photo{position:relative;aspect-ratio:4/3;background:var(--paper-2)}
+.barber__photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.barber__photo--person img{object-position:center 15%}
+.barber__photo figcaption{position:absolute;left:10px;bottom:10px;background:var(--ink-deep);color:#fff;font-size:.8rem;font-weight:600;padding:4px 9px;border-radius:99px}
+.barber__initial{display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--sign);font-size:4.5rem;color:var(--brass)}
+.barber__body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.barber h3{font-size:1.6rem}
+.barber__nick{color:var(--muted);font-size:.95rem;margin:0}
+.barber__about{margin:2px 0 4px;font-size:.97rem}
+.barber__rating{margin:0;font-weight:600;font-size:.95rem}
+.barber__rating .stars{color:#86662F;letter-spacing:1px}
+.barber__links{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.barber__ig{font-size:.9rem;color:var(--muted)}
+
+/* ---------- Fresh cuts ---------- */
+.cuts{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.cut{position:relative;border-radius:var(--card);overflow:hidden;aspect-ratio:1/1;background:var(--paper-2);border:2px solid var(--ink)}
+.cut img{width:100%;height:100%;object-fit:cover}
+.cut figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink-deep);color:#fff;font-size:.8rem;font-weight:600;padding:4px 9px;border-radius:99px}
+@media (max-width:559px){.cuts{grid-template-columns:1fr 1fr}.cut:last-child{grid-column:span 2;aspect-ratio:4/3}.cut:last-child img{object-position:center 60%}}
+
+/* ---------- Tinted band (kids, giving back) ---------- */
+.band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kids__grid{display:grid;gap:36px;grid-template-columns:1fr}
+@media (min-width:860px){.kids__grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+.checks{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+.checks li{padding-left:22px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--red);border-radius:2px}
+.checks li.cash::before{background:var(--brass)}
+.stack{display:grid;gap:16px}
+
+/* ---------- Price board ---------- */
+.board-section{background:var(--ink);color:var(--paper)}
+.board-section .section__intro{color:#C9CFDA}
+.board{display:grid;gap:8px 56px;grid-template-columns:1fr}
+@media (min-width:760px){.board{grid-template-columns:1fr 1fr}}
+.board h3{font-size:1.3rem;color:var(--brass-light);margin:18px 0 6px}
+.price{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.price__name{font-weight:500}
+.price__name small{display:block;color:#AEB6C4;font-size:.85rem;font-weight:400}
+.price__dots{flex:1;border-bottom:2px dotted #4A5873;transform:translateY(-4px)}
+.price__amount{font-family:var(--sign);font-size:1.25rem;white-space:nowrap}
+.board__foot{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.board__note{margin:0;color:#C9CFDA;font-size:.95rem;max-width:44ch}
+
+/* ---------- Reviews ---------- */
+.reviews{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:860px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.review{margin:0;background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:0 0 var(--radius) var(--radius);padding:22px}
+.review p{margin:0 0 12px}
+.review footer{color:var(--muted);font-size:.9rem}
+.score{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0 0 32px}
+.score div{font-size:.95rem;color:var(--muted)}
+.score strong{display:block;font-family:var(--sign);font-weight:400;font-size:2rem;color:var(--ink)}
+
+/* ---------- Giving back ---------- */
+.give{display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
+@media (min-width:860px){.give{grid-template-columns:.8fr 1.2fr;gap:56px}}
+.give__photo{border-radius:var(--card);overflow:hidden;border:2px solid var(--ink);aspect-ratio:4/5;max-width:380px}
+.give__photo img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.08rem;padding:16px 28px 16px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-family:var(--sign);font-size:1.4rem;color:var(--red)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 18px;color:var(--muted)}
+.faq__cta{margin-top:28px}
+
+/* ---------- Visit ---------- */
+.visit{display:grid;gap:32px;grid-template-columns:1fr}
+@media (min-width:860px){.visit{grid-template-columns:1fr 1.1fr}}
+.visit__address{margin:14px 0 6px}
+.visit__phone{margin:0 0 16px}
+.hours{width:100%;border-collapse:collapse;margin:16px 0 24px}
+.hours th,.hours td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);font-weight:400}
+.hours td{text-align:right}
+.hours tr.is-today th,.hours tr.is-today td{font-weight:700;color:var(--red)}
+.open-now{display:inline-block;font-weight:600;font-size:.9rem;padding:4px 10px;border-radius:99px;background:var(--paper-2)}
+.open-now.is-open{background:#DDEBD9;color:#25562B}
+.map{border:1px solid var(--line);border-radius:var(--card);overflow:hidden;min-height:340px;background:var(--paper-2)}
+.map iframe{display:block;width:100%;height:100%;min-height:340px;border:0}
+
+/* ---------- Sign-off + footer ---------- */
+.signoff{background:var(--red);color:#fff;text-align:center;padding:44px 20px}
+.signoff p{font-family:var(--sign);font-size:clamp(1.5rem,4.5vw,2.3rem);line-height:1.2;margin:0 auto;max-width:22ch}
+.footer{background:var(--ink-deep);color:#C9CFDA;padding:40px 0;font-size:.95rem}
+.footer__inner{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.footer .brand{color:#fff}
+.footer a{color:#fff}
+
+/* ---------- Sticky booking bar (phones only) ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:2fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgb(15 24 40 / 10%)}
+.sticky .btn{padding:13px 12px}
+@media (max-width:759px){body{padding-bottom:76px}}
+@media (min-width:760px){.sticky{display:none}}
+.book-note{margin:22px 0 0;color:var(--muted);font-size:.95rem;max-width:640px}
+.tools{border-radius:var(--card);overflow:hidden;border:2px solid var(--ink);aspect-ratio:4/3}
+.tools img{width:100%;height:100%;object-fit:cover}
+.example{font-size:.8rem;font-weight:600;color:var(--red);margin-left:6px}
+</style>
+</head>
+<body>
+
+<div class="demo">Sample website by <a href="/">Centerville Web Co.</a> This shop is made up. Yours would have your name, barbers, photos and prices.</div>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="#top">The Copper Pole</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="#barbers">Barbers</a>
+      <a class="nav__link" href="#work">Cuts</a>
+      <a class="nav__link" href="#prices">Prices</a>
+      <a class="nav__link" href="#faq">FAQ</a>
+      <a class="nav__link" href="#visit">Hours &amp; map</a>
+      <a class="btn nav__book" href="#barbers">Book a cut</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero__photo"><img src="img/shop.jpg" alt="Three black leather barber chairs in front of a brick wall and mirrors" width="1400" height="930"></div>
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <h1>Fresh cuts for the whole family.</h1>
+        <p class="hero__lede">Your neighborhood barbershop. From first haircuts to hot towel shaves.</p>
+        <div class="hero__actions">
+          <a class="btn btn--big" href="#barbers">Book a cut</a>
+          <a class="btn btn--light" href="tel:+19375550142">Call&nbsp;(937)&nbsp;555&#8209;0142</a>
+        </div>
+        <div class="sticker"><strong>Walk-ins welcome</strong>when a chair is open</div>
+      </div>
+    </div>
+    <div class="pole" aria-hidden="true"></div>
+  </section>
+
+  <div class="wrap">
+    <div class="perks">
+      <a class="perk perk--red perk--link" href="#barbers">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M17 32 36 6M31 32 12 6"/></svg>
+        <p>Book online in a minute</p>
+      </a>
+      <div class="perk perk--navy">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="17.5" cy="20" r="1.6" fill="currentColor"/><circle cx="30.5" cy="20" r="1.6" fill="currentColor"/><path d="M16 29c4 5 12 5 16 0"/></svg>
+        <p>Kids and first haircuts welcome</p>
+      </div>
+      <div class="perk perk--brass">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="m24 5 5.6 11.6 12.7 1.7-9.3 8.8 2.3 12.6L24 33.6l-11.3 6.1L15 27.1l-9.3-8.8 12.7-1.7z"/></svg>
+        <p>Your best reviews, up front</p>
+      </div>
+      <div class="perk perk--paper">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="3"/><circle cx="24" cy="24" r="6"/></svg>
+        <p>Cards and cash accepted</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="barbers">
+    <div class="wrap">
+      <h2>Pick your barber</h2>
+      <p class="section__intro">Each barber keeps their own schedule. Tap a name to see open times and book online.</p>
+      <div class="barbers">
+
+        <article class="barber">
+          <figure class="barber__photo barber__photo--person"><img src="img/barber-1.jpg" alt="Barber in a white hat and suspenders cutting a customer's hair" width="667" height="1000"></figure>
+          <div class="barber__body">
+            <h3>Marcus</h3>
+            <p class="barber__nick">Owner · Fades and classic cuts</p>
+            <p class="barber__about">Twenty years behind the chair. Regulars come in for the fade and stay for the conversation.</p>
+            <div class="barber__links">
+              <a class="btn" href="#book-note">Book with Marcus</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="barber">
+          <figure class="barber__photo barber__photo--person"><img src="img/barber-2.jpg" alt="Barber trimming the side of a customer's hair with scissors and a comb" width="800" height="1000"></figure>
+          <div class="barber__body">
+            <h3>Jess</h3>
+            <p class="barber__nick">Scissor cuts and kids' cuts</p>
+            <p class="barber__about">Patient with nervous kids and first-timers. Great with longer, textured styles.</p>
+            <div class="barber__links">
+              <a class="btn" href="#book-note">Book with Jess</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="barber">
+          <figure class="barber__photo barber__photo--person"><img src="img/barber-3.jpg" alt="Barber with tattooed hands shaping a customer's beard with a straight razor" width="668" height="1000"></figure>
+          <div class="barber__body">
+            <h3>Danny</h3>
+            <p class="barber__nick">Beards and hot towel shaves</p>
+            <p class="barber__about">Sharp line-ups and the shop's best hot towel shave. Book him for the full works.</p>
+            <div class="barber__links">
+              <a class="btn" href="#book-note">Book with Danny</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="book-note" id="book-note">On your real site, each Book button opens that barber's own booking page, on Booksy, Square, Vagaro or whatever you already use.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush" id="work">
+    <div class="wrap">
+      <h2>Fresh cuts</h2>
+      <p class="section__intro">Your best photos from each chair, right where customers can see them.</p>
+      <div class="cuts">
+        <figure class="cut"><img src="img/cut-1.jpg" alt="Skin fade with a textured top and full beard" width="800" height="800" loading="lazy"><figcaption>Skin fade</figcaption></figure>
+        <figure class="cut"><img src="img/cut-2.jpg" alt="Barber trimming a short cut with comb and scissors" width="800" height="800" loading="lazy"><figcaption>Scissor cut</figcaption></figure>
+        <figure class="cut"><img src="img/cut-3.jpg" alt="Black and white photo of a beard being trimmed with scissors" width="800" height="800" loading="lazy"><figcaption>Beard trim</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="kids">
+    <div class="wrap kids__grid">
+      <div>
+        <h2>First haircut? Nervous kid?</h2>
+        <p class="section__intro">Parents search for this before anything else. A good barbershop site answers it right away.</p>
+        <ul class="checks">
+          <li><strong>Patient barbers.</strong> No rushing, and plenty of chatting to keep little ones calm.</li>
+          <li><strong>Kids' cuts are $20</strong> for 12 and under.</li>
+          <li><strong>Wheelchair accessible.</strong> Easy to get in and out.</li>
+          <li><strong>Designs from $7</strong> if they want something extra.</li>
+        </ul>
+        <a class="btn" href="#barbers">Book a kids' cut</a>
+      </div>
+      <figure class="tools"><img src="img/tools.jpg" alt="Hair clippers, scissors, a comb and grooming products on a slate board" width="1000" height="666" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section board-section" id="prices">
+    <div class="wrap">
+      <h2>Prices</h2>
+      <p class="section__intro">Example prices. Your site would show your real menu.</p>
+      <div class="board">
+        <div>
+          <h3>Cuts</h3>
+          <div class="price"><span class="price__name">Haircut<small>Traditional cut, skin fade or taper · 30 min</small></span><span class="price__dots"></span><span class="price__amount">$25</span></div>
+          <div class="price"><span class="price__name">Kids' cut<small>12 and under · 30 min</small></span><span class="price__dots"></span><span class="price__amount">$20</span></div>
+          <div class="price"><span class="price__name">Haircut &amp; beard trim<small>30–45 min</small></span><span class="price__dots"></span><span class="price__amount">$30</span></div>
+          <div class="price"><span class="price__name">Senior cut<small>65 and over · 30 min</small></span><span class="price__dots"></span><span class="price__amount">$20</span></div>
+          <div class="price"><span class="price__name">Designs<small>Price depends on the design · 15 min</small></span><span class="price__dots"></span><span class="price__amount">from $7</span></div>
+          <h3>The works</h3>
+          <div class="price"><span class="price__name">Haircut, beard, shave &amp; hot towel<small>About 1 hour</small></span><span class="price__dots"></span><span class="price__amount">$55</span></div>
+        </div>
+        <div>
+          <h3>Shaves &amp; beards</h3>
+          <div class="price"><span class="price__name">Beard trim<small>With razor line-up · 15 min</small></span><span class="price__dots"></span><span class="price__amount">$15</span></div>
+          <div class="price"><span class="price__name">Hot towel shave<small>30 min</small></span><span class="price__dots"></span><span class="price__amount">$25</span></div>
+          <div class="price"><span class="price__name">Head shave<small>Straight razor · 30 min</small></span><span class="price__dots"></span><span class="price__amount">$25</span></div>
+          <h3>Extras</h3>
+          <div class="price"><span class="price__name">Hot towel facial<small>15 min</small></span><span class="price__dots"></span><span class="price__amount">$20</span></div>
+          <div class="price"><span class="price__name">Eyebrows<small>Razor or wax · 15 min</small></span><span class="price__dots"></span><span class="price__amount">$10</span></div>
+        </div>
+      </div>
+      <div class="board__foot">
+        <a class="btn btn--big" href="#barbers">Book a cut</a>
+        <p class="board__note">Changing a price later is a quick text to Centerville Web Co.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <h2>What customers say</h2>
+      <p class="section__intro">Your site would show your real Google and booking-app ratings and a few of your best reviews. These are examples.</p>
+      <div class="reviews">
+        <blockquote class="review">
+          <p>"Best fade I've had in years, and they got me in the same day."</p>
+          <footer>Example review<span class="example">(sample)</span></footer>
+        </blockquote>
+        <blockquote class="review">
+          <p>"My son was nervous about his first haircut and walked out smiling."</p>
+          <footer>Example review<span class="example">(sample)</span></footer>
+        </blockquote>
+        <blockquote class="review">
+          <p>"Friendly shop, fair prices, and the hot towel shave is worth it."</p>
+          <footer>Example review<span class="example">(sample)</span></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Good to know</h2>
+      <div class="faq">
+        <details>
+          <summary>Do you take walk-ins?</summary>
+          <p>Yes, when there's room. Appointments come first, so booking online is the surest way to get in.</p>
+        </details>
+        <details>
+          <summary>How can I pay?</summary>
+          <p>Cards and cash. Tips are welcome either way.</p>
+        </details>
+        <details>
+          <summary>Can my child get their first haircut here?</summary>
+          <p>Absolutely. Kids 12 and under are $20, and the barbers take their time.</p>
+        </details>
+        <details>
+          <summary>Is the shop wheelchair accessible?</summary>
+          <p>Yes, with a ramp at the front door.</p>
+        </details>
+        <details>
+          <summary>How do I book with a specific barber?</summary>
+          <p>Pick a barber above. Each one has their own booking page with open times.</p>
+        </details>
+      </div>
+      <div class="faq__cta"><a class="btn" href="#barbers">Book a cut</a></div>
+    </div>
+  </section>
+
+  <section class="section section--flush" id="visit">
+    <div class="wrap visit">
+      <div>
+        <h2>Come on in</h2>
+        <p class="visit__address">Your street address<br>Centerville, OH</p>
+        <p class="visit__phone"><a href="tel:+19375550142">(937)&nbsp;555&#8209;0142</a></p>
+        <span class="open-now" data-open-now>Hours</span>
+        <table class="hours" aria-label="Opening hours">
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td>9 am – 7 pm</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>9 am – 7 pm</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>9 am – 7 pm</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>9 am – 7 pm</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>8 am – 3 pm</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+        <ul class="checks">
+          <li>Cards and cash accepted</li>
+          <li>Wheelchair accessible</li>
+          <li>Free parking</li>
+        </ul>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Centerville+OH" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div class="map">
+        <iframe title="Map of Centerville, Ohio" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Centerville,+OH&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="signoff"><p>Fresh cuts, good conversation. See you soon.</p></div>
+
+<nav class="sticky" aria-label="Quick actions">
+  <a class="btn" href="#barbers">Book a cut</a>
+  <a class="btn btn--ghost" href="tel:+19375550142">Call</a>
+</nav>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <div class="brand">The Copper Pole</div>
+      <div>A sample site by <a href="/">Centerville Web Co.</a>, (937)&nbsp;401&#8209;0095</div>
+    </div>
+    <div>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></div>
+  </div>
+</footer>
+
+<script>
+/* Highlight today's hours and show whether the shop is open right now (Ohio time). */
+(function(){
+  var HOURS = {0:null,1:null,2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[8,15]};
+  var now;
+  try {
+    now = new Date(new Date().toLocaleString('en-US', {timeZone:'America/New_York'}));
+  } catch (e) { now = new Date(); }
+  var day = now.getDay();
+  var hour = now.getHours() + now.getMinutes() / 60;
+  var row = document.querySelector('[data-day="' + day + '"]');
+  if (row) row.classList.add('is-today');
+  var badge = document.querySelector('[data-open-now]');
+  var h = HOURS[day];
+  if (!badge) return;
+  if (h && hour >= h[0] && hour < h[1]) {
+    badge.textContent = 'Open now';
+    badge.classList.add('is-open');
+  } else {
+    badge.textContent = 'Closed right now';
+  }
+})();
+</script>
+</body>
+</html>
